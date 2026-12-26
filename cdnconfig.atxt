@@ -4,12 +4,12 @@
 cache_max_age = 300
 cors_allow_origin = *
 block_status = 404
-block_message = Repo not found or PAT has no access to itzdanti/ids
+block_message = Not found
 
 #{{
-Require the exact curl/8.20.0 User-Agent for every file in this repo.
-Regex is anchored so values like curl/8.20.01 or curl/8.20.0-extra
-do not match, and the entry is case-insensitive.
+Restrict only the file named 8.20.0 (at the repo root) to curl/8.20.0.
+The regex is anchored so values like curl/8.20.01 or curl/8.20.0-extra
+do not match, and the entry is case-insensitive. All other files stay public.
 }}
-[rule "/8.20.0"]
+[rule "8.20.0"]
 ua_only = re:^curl/8\.20\.0$
