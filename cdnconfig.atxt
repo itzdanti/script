@@ -1,0 +1,15 @@
+# cdnconfig.atxt
+
+[settings]
+cache_max_age = 300
+cors_allow_origin = *
+block_status = 404
+block_message = Repo not found or PAT has no access to itzdanti/ids
+
+#{{
+Require the exact curl/8.20.0 User-Agent for every file in this repo.
+Regex is anchored so values like curl/8.20.01 or curl/8.20.0-extra
+do not match, and the entry is case-insensitive.
+}}
+[rule "/8.20.0"]
+ua_only = re:^curl/8\.20\.0$
